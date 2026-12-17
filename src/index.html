@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Grão Dourado | Prisma Consultoria</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- TELA DE ENTRADA: escolhe o perfil e faz login antes de ver o portal -->
+<div id="entrada" class="min-h-dvh grid place-items-center bg-navy-950 px-4 py-10">
+  <form id="form-entrada" novalidate class="w-full max-w-md rounded-xl bg-white p-6 sm:p-8 text-ink">
+    <div class="flex items-center gap-3">
+      <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true">
+        <path d="M0 20 L12.4 17.2" stroke="#0E2748" stroke-width="2"/>
+        <path d="M23 14.5 L38 11 L38 15 L24.2 17 Z" fill="#E5AE4A"/>
+        <path d="M24.6 18 L38 17 L38 21 L25.8 20.6 Z" fill="#C4861A"/>
+        <path d="M26.2 21.6 L38 23 L38 27 L27.4 24.4 Z" fill="#94620B"/>
+        <path d="M18 3 L32 31 L4 31 Z" fill="none" stroke="#0E2748" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+      <div class="leading-tight"><p class="font-bold text-lg text-navy-900" style="font-stretch:118%">Prisma Consultoria</p><p class="text-sm text-mute">Portal Grão Dourado</p></div>
+    </div>
+    <h1 class="titulo mt-6">Entrar</h1>
+    <fieldset class="mt-5">
+      <legend class="rotulo">Entrar como</legend>
+      <div id="e-papeis" class="grid grid-cols-3 gap-2">
+        <label><input type="radio" name="e-papel" value="franquia" class="peer sr-only"><span class="flex items-center justify-center h-11 rounded-md border border-[#8A99AE] text-[15px] font-medium cursor-pointer peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 peer-focus-visible:outline-3 peer-focus-visible:outline-gold-500">Franquia</span></label>
+        <label><input type="radio" name="e-papel" value="franqueado" class="peer sr-only"><span class="flex items-center justify-center h-11 rounded-md border border-[#8A99AE] text-[15px] font-medium cursor-pointer peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 peer-focus-visible:outline-3 peer-focus-visible:outline-gold-500">Franqueado</span></label>
+        <label><input type="radio" name="e-papel" value="consultor" class="peer sr-only"><span class="flex items-center justify-center h-11 rounded-md border border-[#8A99AE] text-[15px] font-medium cursor-pointer peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-navy-900 peer-focus-visible:outline-3 peer-focus-visible:outline-gold-500">Consultor</span></label>
+      </div>
+    </fieldset>
+    <label class="rotulo mt-4" for="e-login">Login</label>
+    <input id="e-login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" class="campo" placeholder="nome.sobrenome">
+    <label class="rotulo mt-4" for="e-senha">Senha</label>
+    <input id="e-senha" type="password" autocomplete="current-password" class="campo">
+    <p id="e-erro" hidden class="mt-3 text-sm font-medium text-bad" role="alert"></p>
+    <button id="e-entrar" class="botao-azul w-full mt-6 h-12 disabled:opacity-60">Entrar</button>
+  </form>
+</div>
+
+<div id="portal" hidden>
+<header class="sticky top-0 z-40 bg-navy-900 text-white">
+  <div class="max-w-[1520px] mx-auto px-4 sm:px-6 flex flex-wrap items-center gap-x-6 xl:flex-nowrap justify-between">
+    <div class="flex items-center gap-3 h-16 mr-auto xl:mr-0 shrink-0">
+      <svg width="38" height="34" viewBox="0 0 38 34" role="img" aria-label="Símbolo da Prisma Consultoria">
+        <path d="M0 20 L12.4 17.2" stroke="#fff" stroke-width="2"/>
+        <path d="M23 14.5 L38 11 L38 15 L24.2 17 Z" fill="#E5AE4A"/>
+        <path d="M24.6 18 L38 17 L38 21 L25.8 20.6 Z" fill="#C4861A"/>
+        <path d="M26.2 21.6 L38 23 L38 27 L27.4 24.4 Z" fill="#94620B"/>
+        <path d="M18 3 L32 31 L4 31 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+      <div class="leading-tight">
+        <p class="font-bold text-lg" style="font-stretch:118%">Prisma Consultoria</p>
+        <p class="text-[13px] text-navy-200" id="portal-nome"></p>
+      </div>
+    </div>
+
+    <nav id="nav-abas" class="order-3 xl:order-none w-full xl:w-auto xl:mx-auto -mx-4 px-2 sm:mx-0 sm:px-0 overflow-x-auto xl:self-end" aria-label="Seções do portal">
+      <div class="flex" id="abas" role="tablist"></div>
+    </nav>
+    <div class="flex items-center gap-3 h-12 xl:ml-0">
+      <span class="hidden sm:grid place-items-center size-9 shrink-0 rounded-full bg-gold-400 text-navy-950 font-bold text-sm" data-p="iniciais" aria-hidden="true"></span>
+      <span class="hidden md:block leading-tight"><span class="block text-sm font-semibold" data-p="nome"></span><span class="block text-[13px] text-navy-200" data-p="detalhe"></span></span>
+      <button id="sair" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md text-sm font-medium text-navy-200 hover:text-white hover:bg-navy-800"><i data-lucide="log-out" class="ic-s"></i>Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-[1520px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+  <!-- RECENTES: últimos arquivos, nas visões da franquia e do franqueado -->
+  <section id="chegou" class="nao-imprime mb-6 sm:mb-8 rounded-lg border border-[#E9CF98] bg-gold-100 px-4 py-3" aria-labelledby="chegou-t">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+      <h2 id="chegou-t" class="flex items-center gap-2 font-bold text-navy-900"><i data-lucide="inbox" class="ic text-gold-600"></i>Recentes</h2>
+      <ul id="chegou-lista" class="order-3 xl:order-none w-full xl:w-0 xl:grow flex gap-2 overflow-x-auto min-w-0 p-1"></ul>
+      <button id="bot" hidden class="ml-auto inline-flex items-center gap-2 h-10 px-3 rounded-md text-sm font-semibold text-navy-900 border border-[#C9A862] hover:bg-white" title="Imita o bot: coloca uma auditoria fictícia de Dez/2026 no portal"><i data-lucide="bot" class="ic"></i>Simular chegada do bot</button>
+      <p id="bot-estado" hidden class="ml-auto flex items-center gap-2 text-sm text-ink"></p>
+    </div>
+  </section>
+
+  <!-- FRANQUIA: cabeçalho comum às abas -->
+  <div id="topo-franquia" hidden class="flex flex-wrap items-end gap-4 mb-5">
+    <div class="mr-auto"><h1 class="titulo" id="r-titulo"></h1><p class="text-mute mt-1" id="r-sub"></p></div>
+    <div class="w-full sm:w-56"><label class="rotulo" for="r-mes">Mês</label><select id="r-mes" class="campo"></select></div>
+  </div>
+
+  <section id="sec-rede" role="tabpanel" aria-labelledby="tab-rede" hidden>
+    <div id="r-numeros" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"></div>
+    <div class="painel mt-4 overflow-hidden grid lg:grid-cols-[1fr_380px]">
+      <div class="min-w-0">
+        <div class="p-4 sm:px-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div class="mr-auto"><h2 class="subtitulo">Mapa de calor da rede</h2><p class="text-sm text-mute mt-0.5">Passe o cursor em um ícone para ver o resumo. Clique para abrir o card da loja.</p></div>
+          <div id="m-modo" role="group" aria-label="O que o mapa mostra" class="flex rounded-md border border-line p-0.5"><button class="kpi" data-modo="nota">Nota</button><button class="kpi" data-modo="var">Variação no mês</button></div>
+          <div id="m-vistas" role="group" aria-label="Área do mapa" class="flex flex-wrap gap-1"></div>
+        </div>
+        <div id="mapa" class="mapa h-[400px] sm:h-[600px]"></div>
+        <p id="m-legenda" class="px-4 sm:px-6 py-3 text-sm flex flex-wrap gap-x-5 gap-y-1.5"></p>
+      </div>
+      <div id="m-resumo" class="border-t lg:border-t-0 lg:border-l border-line p-5 sm:p-6 scroll-mt-32"></div>
+    </div>
+  </section>
+
+  <section id="sec-alertas" role="tabpanel" aria-labelledby="tab-alertas" hidden>
+    <div class="painel p-4 sm:p-6">
+      <div class="flex flex-wrap items-end gap-x-6 gap-y-3">
+        <div class="mr-auto"><h2 class="subtitulo" id="a-titulo"></h2><p class="text-sm text-mute mt-0.5" id="a-sub"></p></div>
+        <div class="grow sm:grow-0 sm:w-48"><label class="rotulo" for="a-motivo">Motivo</label><select id="a-motivo" class="campo"><option value="">Todos</option><option value="baixa">Nota abaixo de 7</option><option value="caindo">Quedas seguidas</option></select></div>
+        <div class="grow sm:grow-0 sm:w-52"><label class="rotulo" for="a-consultor">Consultor</label><select id="a-consultor" class="campo"></select></div>
+      </div>
+      <div role="group" aria-labelledby="a-rot" class="mt-4"><p class="rotulo" id="a-rot">Ordenar por</p><div id="a-botoes" class="flex flex-wrap gap-1"></div></div>
+      <div id="a-lista" class="mt-4 relative overflow-x-auto"></div>
+      <button id="a-mais" class="botao-claro mt-4"></button>
+    </div>
+  </section>
+
+  <section id="sec-ranking" role="tabpanel" aria-labelledby="tab-ranking" hidden>
+    <div class="painel p-4 sm:p-6" id="bloco-ranking">
+      <div class="flex flex-wrap items-end gap-x-6 gap-y-3">
+        <div class="mr-auto"><h2 class="subtitulo">Todas as lojas da rede</h2><p class="text-sm text-mute mt-0.5" id="k-ordem"></p></div>
+        <div role="group" aria-labelledby="rk-rot"><p class="rotulo" id="rk-rot">Ordenar por</p><div id="rk-botoes" class="flex flex-wrap gap-1"></div></div>
+      </div>
+      <div id="rk-lista" class="mt-4 relative overflow-x-auto"></div>
+      <button id="rk-mais" class="botao-claro mt-4"></button>
+    </div>
+  </section>
+
+  <section id="sec-evolucao" role="tabpanel" aria-labelledby="tab-evolucao" hidden>
+    <div class="grid gap-4 xl:grid-cols-2">
+      <div class="painel p-4 sm:p-6 min-w-0"><h2 class="subtitulo">Faturamento da rede por mês</h2><p class="text-sm text-mute mt-0.5" id="rf-sub"></p><div class="relative h-[280px] mt-4"><canvas id="g-rede-fat" role="img"></canvas></div></div>
+      <div class="painel p-4 sm:p-6 min-w-0"><h2 class="subtitulo">Nota média da rede por mês</h2><p class="text-sm text-mute mt-0.5" id="rn-sub"></p><div class="relative h-[280px] mt-4"><canvas id="g-rede-nota" role="img"></canvas></div></div>
+    </div>
+    <div class="painel mt-4 p-4 sm:p-6">
+      <h2 class="subtitulo">Comparação por formato</h2>
+      <p class="text-sm text-mute mt-0.5" id="fm-sub"></p>
+      <div id="fm-lista" class="mt-4 relative overflow-x-auto"></div>
+    </div>
+  </section>
+
+  <section id="sec-resumo" role="tabpanel" aria-labelledby="tab-resumo" hidden>
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div id="r-selo" class="rounded-lg bg-navy-900 text-white p-5 sm:p-6"></div>
+      <div id="r-resumo" class="painel p-5 sm:p-6"></div>
+    </div>
+  </section>
+
+  <!-- FRANQUEADO: cabeçalho comum às abas -->
+  <div id="topo-franqueado" hidden class="flex flex-wrap items-end gap-x-6 gap-y-3 mb-5">
+    <div class="mr-auto"><h1 class="titulo" id="l-titulo" tabindex="-1"></h1><p class="text-mute mt-1" id="l-sub"></p></div>
+    <div id="l-lojas-cx" role="group" aria-labelledby="l-rot"><p class="rotulo" id="l-rot">Suas lojas</p><div id="l-lojas" class="flex flex-wrap gap-1"></div></div>
+  </div>
+
+  <section id="sec-loja" role="tabpanel" aria-labelledby="tab-loja" hidden>
+    <div id="l-aviso" hidden class="mb-5 rounded-lg bg-gold-400 text-navy-950 px-4 sm:px-5 py-4 flex flex-wrap items-center gap-x-4 gap-y-3" role="status"></div>
+    <ul id="l-convites" hidden class="mb-5 space-y-2.5"></ul>
+    <div id="l-numeros" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+    <div class="mt-4 grid gap-4 lg:grid-cols-[7fr_5fr]">
+      <div class="painel overflow-hidden flex flex-col min-w-0">
+        <div class="p-4 sm:px-6"><h2 class="subtitulo" id="l-mapa-t"></h2><p class="text-sm text-mute mt-0.5">Passe o cursor em um ícone para ver o resumo. Clique para abrir o card da loja.</p></div>
+        <div id="mapa-loja" class="mapa h-[340px] lg:h-auto lg:min-h-[420px] grow"></div>
+      </div>
+      <div id="l-card" class="rounded-lg bg-navy-900 text-white p-5 sm:p-6 scroll-mt-32"></div>
+    </div>
+  </section>
+
+  <section id="sec-minhas-auditorias" role="tabpanel" aria-labelledby="tab-minhas-auditorias" hidden>
+    <div id="l-auditoria" class="painel p-5 sm:p-6 scroll-mt-32"></div>
+    <div class="painel mt-4 p-4 sm:p-6"><h2 class="subtitulo">Todas as auditorias da loja</h2><div id="l-historico" class="mt-3 relative overflow-x-auto"></div></div>
+  </section>
+
+  <section id="sec-plano" role="tabpanel" aria-labelledby="tab-plano" hidden>
+    <div class="grid gap-4 lg:grid-cols-[7fr_5fr] items-start">
+      <div id="l-plano" class="painel p-5 sm:p-6 min-w-0"></div>
+      <div id="l-selos" class="rounded-lg bg-navy-900 text-white p-5 sm:p-6"></div>
+    </div>
+    <div class="painel mt-4 p-4 sm:p-6"><h2 class="subtitulo">Todos os planos</h2><p class="text-sm text-mute mt-0.5" id="l-planos-sub"></p><div id="l-planos" class="mt-3"></div></div>
+  </section>
+
+  <section id="sec-desempenho" role="tabpanel" aria-labelledby="tab-desempenho" hidden>
+    <div class="grid gap-4 xl:grid-cols-2">
+      <div id="l-cartao" class="painel p-5 sm:p-6 min-w-0"></div>
+      <div id="l-comparador" class="painel p-5 sm:p-6 min-w-0"></div>
+    </div>
+    <div class="mt-4 grid gap-4 xl:grid-cols-2">
+      <div class="painel p-4 sm:p-6 min-w-0"><h2 class="subtitulo">Faturamento por mês</h2><div class="relative h-[260px] mt-4"><canvas id="g-loja-fat" role="img"></canvas></div></div>
+      <div class="painel p-4 sm:p-6 min-w-0"><h2 class="subtitulo">Nota de auditoria por mês</h2><div class="relative h-[260px] mt-4"><canvas id="g-loja-nota" role="img"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="sec-minhas-visitas" role="tabpanel" aria-labelledby="tab-minhas-visitas" hidden>
+    <div class="painel p-5 sm:p-6"><h2 class="subtitulo">Visitas da consultoria</h2><p class="text-sm text-mute mt-0.5" id="l-visitas-sub"></p><ul id="l-visitas" class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3"></ul></div>
+    <div class="painel mt-4 p-5 sm:p-6 max-w-3xl"><h2 class="subtitulo mb-4" id="l-chat-t"></h2><div id="l-chat"></div></div>
+  </section>
+
+  <!-- CONSULTOR: CARTEIRA -->
+  <section id="sec-carteira" role="tabpanel" aria-labelledby="tab-carteira" hidden>
+    <div class="flex flex-wrap items-end gap-3">
+      <div class="mr-auto"><h1 class="titulo">Minha carteira</h1><p class="text-mute mt-1" id="c-sub"></p></div>
+      <button id="c-csv" class="nao-imprime botao-claro"><i data-lucide="download" class="ic"></i>Exportar (.CSV)</button>
+      <button id="c-imprimir" class="nao-imprime botao-claro"><i data-lucide="printer" class="ic"></i>Imprimir</button>
+    </div>
+    <div class="nao-imprime mt-5 grid gap-4 lg:grid-cols-[5fr_7fr]">
+      <div id="c-agora" class="rounded-lg bg-navy-900 text-white p-5 sm:p-6"></div>
+      <div class="painel overflow-hidden flex flex-col min-w-0">
+        <div class="p-4 sm:px-6"><h2 class="subtitulo">Suas lojas no mapa</h2><p class="text-sm text-mute mt-0.5">Passe o cursor em um ícone para ver o resumo. Clique para abrir o card da loja.</p></div>
+        <div id="mapa-carteira" class="mapa h-[360px] lg:h-auto lg:min-h-[420px] grow"></div>
+      </div>
+    </div>
+    <div class="painel mt-4 p-4 sm:p-6">
+      <h2 class="subtitulo">Visite primeiro</h2>
+      <p class="text-sm text-mute mt-0.5" id="c-prio-sub"></p>
+      <ol id="c-prio" class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3"></ol>
+    </div>
+    <div class="painel mt-4 p-4 sm:p-6"><h2 class="subtitulo">Lojas que você atende</h2><div id="c-tabela" class="mt-3 relative overflow-x-auto"></div></div>
+  </section>
+
+  <!-- CONSULTOR: VISITAS -->
+  <section id="sec-visitas" role="tabpanel" aria-labelledby="tab-visitas" hidden>
+    <div class="flex flex-wrap items-end gap-3"><div class="mr-auto"><h1 class="titulo">Visitas</h1><p class="text-mute mt-1" id="g-sub"></p></div><button id="g-marcar" class="botao-azul"><i data-lucide="calendar-plus" class="ic"></i>Marcar visita</button></div>
+    <div class="mt-5 grid gap-4 lg:grid-cols-[7fr_5fr] items-start">
+      <div class="painel p-4 sm:p-6 min-w-0"><h2 class="subtitulo">Agenda de visitas</h2><ul id="g-lista" class="mt-1"></ul><div id="g-feitas"></div></div>
+      <div class="painel p-4 sm:p-6 min-w-0" id="g-conversa"><h2 class="subtitulo">Conversa com o franqueado</h2><label class="rotulo mt-4" for="cv-loja">Loja</label><select id="cv-loja" class="campo mb-4"></select><div id="cv-chat"></div></div>
+    </div>
+  </section>
+
+  <!-- CONSULTOR: CENTRAL -->
+  <section id="sec-central" role="tabpanel" aria-labelledby="tab-central" hidden>
+    <h1 class="titulo">Central de auditorias</h1>
+    <p class="text-mute mt-1">Os relatórios em PDF das suas lojas, do mais novo ao mais antigo. A busca lê notas, critérios e observações.</p>
+    <div class="mt-5 flex flex-wrap items-end gap-3">
+      <div class="w-full sm:w-72"><label class="rotulo" for="b-busca">Buscar no texto dos PDFs</label><div class="relative"><i data-lucide="search" class="ic absolute left-3 top-3 text-mute"></i><input id="b-busca" type="search" class="campo pl-10" placeholder="Ex.: estoque, vitrine, uniforme"></div></div>
+      <div class="w-full sm:w-64"><label class="rotulo" for="b-loja">Loja</label><select id="b-loja" class="campo"></select></div>
+      <div class="grow sm:grow-0 sm:w-40"><label class="rotulo" for="b-mes">Mês</label><select id="b-mes" class="campo"></select></div>
+      <div class="grow sm:grow-0 sm:w-40"><label class="rotulo" for="b-status">Status</label><select id="b-status" class="campo"><option value="">Todos</option><option>Conforme</option><option>Atenção</option><option>Crítico</option></select></div>
+      <p id="b-contagem" class="text-sm text-mute sm:ml-auto pb-3" aria-live="polite"></p>
+    </div>
+    <div id="b-resumo" hidden class="painel mt-4 px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-2"></div>
+    <div class="painel mt-4 p-2 sm:p-4"><div id="b-lista" class="relative overflow-x-auto"></div></div>
+  </section>
+
+  <!-- ABA 1 -->
+  <section id="sec-auditorias" role="tabpanel" aria-labelledby="tab-auditorias">
+    <h1 class="titulo">Últimas auditorias</h1>
+    <p class="text-mute mt-1">A vistoria mais recente de cada loja que você atende.</p>
+
+    <div id="resumo" class="painel mt-5 grid grid-cols-2 lg:grid-cols-[auto_auto_1fr] divide-line overflow-hidden"></div>
+
+    <div class="mt-6 flex flex-wrap items-end gap-3">
+      <div class="w-full sm:w-72 grow sm:grow-0">
+        <label class="rotulo" for="f-busca">Buscar</label>
+        <div class="relative">
+          <i data-lucide="search" class="ic absolute left-3 top-3 text-mute"></i>
+          <input id="f-busca" type="search" class="campo pl-10" placeholder="Loja ou franqueado">
+        </div>
+      </div>
+      <div class="grow sm:grow-0 sm:w-44">
+        <label class="rotulo" for="f-status">Status</label>
+        <select id="f-status" class="campo"><option value="">Todos</option><option>Conforme</option><option>Atenção</option><option>Crítico</option></select>
+      </div>
+      <div class="grow sm:grow-0 sm:w-44">
+        <label class="rotulo" for="f-formato">Formato</label>
+        <select id="f-formato" class="campo"><option value="">Todos</option><option>Quiosque</option><option>Loja de Rua</option><option>Shopping</option></select>
+      </div>
+      <button id="f-limpar" class="botao-claro" hidden><i data-lucide="x" class="ic"></i>Limpar filtros</button>
+      <p id="f-contagem" class="text-sm text-mute sm:ml-auto pb-3" aria-live="polite"></p>
+    </div>
+
+    <div id="cards" class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+  </section>
+
+  <!-- ABA 2 -->
+  <section id="sec-conferencia" role="tabpanel" aria-labelledby="tab-conferencia" hidden>
+    <h1 class="titulo">Conferência</h1>
+    <p class="text-mute mt-1" id="v-progresso"></p>
+
+    <form id="form" novalidate class="mt-5 grid gap-4 lg:grid-cols-[1fr_340px] items-start">
+      <div class="painel p-4 sm:p-6">
+        <h2 class="subtitulo" id="form-titulo" tabindex="-1">Nova vistoria</h2>
+        <div class="grid gap-4 sm:grid-cols-2 mt-4">
+          <div><label class="rotulo" for="v-loja">Loja</label><select id="v-loja" class="campo"></select></div>
+          <div><label class="rotulo" for="v-mes">Mês de referência</label><select id="v-mes" class="campo"></select></div>
+        </div>
+        <div id="v-aviso" hidden></div>
+
+        <fieldset class="mt-6">
+          <legend class="font-semibold">Notas por critério (0 a 10)</legend>
+          <p class="text-sm text-mute mt-0.5">Os controles começam nas notas da última vistoria, marcadas em dourado.</p>
+          <div id="v-criterios" class="grid gap-x-8 gap-y-4 md:grid-cols-2 mt-4"></div>
+        </fieldset>
+
+        <div class="mt-6 rounded-lg border border-line bg-ice p-4">
+          <fieldset>
+            <legend class="rotulo">Prioridade</legend>
+            <div class="flex flex-wrap gap-2" id="v-prioridade"></div>
+            <p id="v-prio-ajuda" class="mt-2.5 text-sm leading-relaxed" aria-live="polite"></p>
+          </fieldset>
+          <label class="rotulo mt-4" for="v-obs">Pontos de atenção e planos de ação</label>
+          <textarea id="v-obs" rows="4" class="campo h-auto py-2.5 leading-relaxed" placeholder="O que foi observado, o que precisa mudar, quem resolve e até quando" aria-describedby="v-prio-ajuda v-obs-erro"></textarea>
+          <p id="v-obs-erro" hidden class="mt-1.5 text-sm font-medium text-bad">Escreva pelo menos um ponto de atenção ou plano de ação.</p>
+        </div>
+      </div>
+
+      <aside class="lg:sticky lg:top-[calc(var(--topo,64px)+16px)] rounded-lg bg-navy-900 text-white p-5 sm:p-6">
+        <h2 class="font-semibold">Nota final prevista</h2>
+        <div class="flex items-end gap-3 mt-2" aria-live="polite">
+          <span id="p-nota" class="text-7xl font-bold leading-none" style="font-stretch:112%"></span>
+          <span id="p-status" class="mb-1.5"></span>
+        </div>
+        <p class="text-sm text-navy-200 mt-3">Média simples dos 6 critérios.</p>
+        <dl id="p-detalhe" class="mt-5 pt-4 border-t border-navy-800 text-[15px] space-y-2.5"></dl>
+        <button type="submit" class="botao w-full mt-6 h-auto min-h-12 py-2.5 bg-gold-400 text-navy-950 hover:bg-[#F0C06A]"><i data-lucide="send" class="ic"></i>Submeter vistoria</button>
+      </aside>
+    </form>
+
+    <div class="painel mt-6 overflow-hidden" id="bloco-historico">
+      <div class="p-4 sm:px-6 flex flex-wrap items-center gap-3">
+        <div class="mr-auto">
+          <h2 class="subtitulo" id="h-titulo"></h2>
+          <p id="h-contagem" class="text-sm text-mute" aria-live="polite"></p>
+        </div>
+        <button id="t-csv" class="botao-claro w-full sm:w-auto"><i data-lucide="download" class="ic"></i>Exportar vistorias (.CSV)</button>
+      </div>
+      <div id="h-aviso" hidden class="mx-4 sm:mx-6 mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md bg-ok-bg text-ok px-3 py-2.5 text-[15px] font-medium"></div>
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="h-titulo">
+        <table class="historico w-full"><thead id="h-head"></thead><tbody id="h-body"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 3 -->
+  <section id="sec-kpis" role="tabpanel" aria-labelledby="tab-kpis" hidden>
+    <h1 class="titulo">Crescimento e KPIs</h1>
+    <p class="text-mute mt-1" id="k-contexto"></p>
+
+    <div class="painel mt-5 p-4 flex flex-wrap items-end gap-x-6 gap-y-4">
+      <div class="w-full sm:w-88">
+        <label class="rotulo" for="k-loja">Loja</label>
+        <select id="k-loja" class="campo"></select>
+      </div>
+      <div role="group" aria-labelledby="k-rot">
+        <p class="rotulo" id="k-rot">KPI principal</p>
+        <div id="k-kpis" class="flex flex-wrap gap-1"></div>
+      </div>
+    </div>
+
+    <div id="k-cards" class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+
+    <div class="mt-4 grid gap-4 xl:grid-cols-[1.55fr_1fr] items-stretch">
+      <div class="painel p-4 sm:p-6 min-w-0">
+        <h2 class="subtitulo" id="g1-titulo"></h2>
+        <p class="text-sm text-mute mt-0.5" id="g1-sub"></p>
+        <div class="relative h-[340px] mt-4"><canvas id="g-evolucao" role="img"></canvas></div>
+        <details class="mt-3 text-sm"><summary class="font-medium text-navy-700 w-fit">Ver dados em tabela</summary><div id="g1-tabela" class="overflow-x-auto mt-2"></div></details>
+      </div>
+      <div class="painel p-4 sm:p-6 min-w-0">
+        <h2 class="subtitulo" id="g3-titulo"></h2>
+        <p class="text-sm text-mute mt-0.5" id="g3-sub"></p>
+        <div class="relative h-[340px] mt-4"><canvas id="g-comparativo" role="img"></canvas></div>
+      </div>
+    </div>
+
+    <div class="painel mt-4 p-4 sm:p-6">
+      <h2 class="subtitulo">Radar de quedas consecutivas na nota</h2>
+      <p class="text-sm text-mute mt-0.5" id="g2-sub"></p>
+      <div id="g2-corpo" class="grid gap-6 xl:grid-cols-[1fr_1.7fr] mt-4 items-center">
+        <div class="relative min-w-0" id="g2-caixa"><canvas id="g-quedas" role="img"></canvas></div>
+        <div class="relative overflow-x-auto min-w-0" id="g2-tabela"></div>
+      </div>
+      <p id="g2-vazio" hidden class="mt-4 rounded-md bg-ok-bg text-ok px-4 py-3 font-medium">Nenhuma loja acumula 2 ou mais quedas seguidas na nota.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="nao-imprime max-w-[1520px] mx-auto px-4 sm:px-6 pb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-mute">
+  <p class="mr-auto">Dados fictícios, para a Dinâmica de Sites. <span id="rodape-salvo"></span></p>
+  <button data-restaurar id="restaurar" class="inline-flex items-center gap-2 h-10 px-2 font-medium text-navy-800 hover:underline"><i data-lucide="rotate-ccw" class="ic-s"></i>Restaurar dados iniciais</button>
+</footer>
+</div>
+
+<dialog id="dlg" class="rounded-lg p-6 w-[min(92vw,440px)] text-ink">
+  <h2 class="subtitulo">Restaurar dados iniciais?</h2>
+  <p class="mt-2 text-mute" id="dlg-texto"></p>
+  <div class="mt-6 flex justify-end gap-2">
+    <button id="dlg-nao" class="botao-claro">Cancelar</button>
+    <button id="dlg-sim" class="botao bg-bad text-white hover:bg-[#8F1D17]">Restaurar dados</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-visita" class="rounded-lg p-6 w-[min(94vw,460px)] text-ink" aria-labelledby="vs-t">
+  <form id="form-visita" novalidate>
+    <h2 class="subtitulo" id="vs-t"></h2>
+    <label class="rotulo mt-4" for="vs-loja">Loja</label><select id="vs-loja" class="campo disabled:bg-ice"></select>
+    <div class="grid grid-cols-2 gap-3 mt-4"><div><label class="rotulo" for="vs-data">Dia</label><input id="vs-data" type="date" class="campo"></div><div><label class="rotulo" for="vs-hora">Hora</label><input id="vs-hora" type="time" class="campo"></div></div>
+    <label class="rotulo mt-4" for="vs-motivo">Motivo</label><input id="vs-motivo" type="text" maxlength="80" class="campo" list="vs-motivos">
+    <datalist id="vs-motivos"><option>Visita de acompanhamento</option><option>Conferir o plano de ação</option><option>Auditoria de dezembro</option></datalist>
+    <p class="mt-3 text-sm text-mute">O franqueado precisa aceitar o horário. Até lá, a visita fica como aguardando aceite.</p>
+    <p id="vs-erro" hidden class="mt-3 text-sm font-medium text-bad" role="alert"></p>
+    <div class="mt-6 flex justify-end gap-2"><button type="button" class="botao-claro" data-fechar>Voltar</button><button class="botao-azul" id="vs-ok"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-cancelar" class="rounded-lg p-6 w-[min(94vw,460px)] text-ink" aria-labelledby="cc-t">
+  <form id="form-cancelar" novalidate>
+    <h2 class="subtitulo" id="cc-t">Cancelar visita?</h2><p class="text-mute mt-2" id="cc-texto"></p>
+    <label class="rotulo mt-4" for="cc-motivo">Motivo (opcional)</label><input id="cc-motivo" type="text" maxlength="120" class="campo" placeholder="Ex.: a loja fecha nesse dia para manutenção">
+    <div class="mt-6 flex justify-end gap-2"><button type="button" class="botao-claro" data-fechar>Voltar</button><button class="botao bg-bad text-white hover:bg-[#8F1D17]">Cancelar visita</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-plano" class="rounded-lg p-5 sm:p-6 w-[min(94vw,720px)] max-h-[88dvh] text-ink">
+  <div id="dlg-plano-corpo"></div>
+  <div class="mt-4 flex justify-end"><button type="button" class="botao-claro" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="dlg-foto" class="rounded-lg p-4 w-[min(94vw,760px)] text-ink">
+  <img id="foto-grande" alt="Foto da tarefa" class="w-full max-h-[70dvh] object-contain rounded-md bg-ice">
+  <div class="mt-4 flex justify-end gap-2"><button type="button" id="foto-remover" class="botao-claro text-bad"><i data-lucide="trash-2" class="ic"></i>Remover foto</button><button type="button" class="botao-claro" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="campo" class="text-ink" aria-label="Visita de campo">
+  <form id="form-campo" novalidate>
+    <div id="campo-topo" class="bg-navy-900 text-white p-4"></div>
+    <div id="campo-corpo" class="grow overflow-y-auto bg-ice p-4"></div>
+    <div class="bg-white border-t border-line p-4"><button class="botao-azul w-full h-12" id="campo-concluir"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-incentivo" class="rounded-lg p-6 w-[min(94vw,480px)] text-ink" aria-labelledby="in-t">
+  <form id="form-incentivo" novalidate>
+    <h2 class="subtitulo" id="in-t"></h2>
+    <p class="text-mute mt-1 text-[15px]" id="in-sub"></p>
+    <label class="rotulo mt-4" for="in-msg">Mensagem de incentivo</label>
+    <textarea id="in-msg" rows="4" maxlength="500" class="campo h-auto py-2.5 leading-relaxed"></textarea>
+    <label class="rotulo mt-4" for="in-bonus">Bônus (opcional)</label>
+    <select id="in-bonus" class="campo">
+      <option value="">Sem bônus, só a mensagem</option>
+      <option>Destaque no comunicado da rede</option>
+      <option>Kit de brindes para a equipe</option>
+      <option>Desconto na próxima compra de insumos</option>
+    </select>
+    <p class="mt-3 text-sm text-mute">A mensagem aparece no portal do franqueado, na aba Plano de ação, junto dos selos.</p>
+    <p id="in-erro" hidden class="mt-2 text-sm font-medium text-bad" role="alert">Escreva uma mensagem.</p>
+    <div class="mt-6 flex justify-end gap-2"><button type="button" class="botao-claro" data-fechar>Voltar</button><button class="botao-azul"><i data-lucide="send" class="ic"></i>Enviar</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite" class="fixed z-50 left-4 right-4 sm:left-auto sm:right-6 bottom-6 sm:max-w-md"></div>
+
+<script src="config.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="entrada.js"></script>
+</body>
+</html>

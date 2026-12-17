@@ -1,0 +1,19 @@
+{
+  "name": "portal-grao-dourado",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portal da Prisma Consultoria para a rede Grão Dourado",
+  "scripts": { "build": "node build.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@supabase/supabase-js": "2.120.1",
+    "@tailwindcss/cli": "4.3.5",
+    "chart.js": "4.6.3",
+    "jspdf": "4.2.1",
+    "leaflet": "1.9.4",
+    "lucide": "1.92.0",
+    "tailwindcss": "4.3.5"
+  }
+}

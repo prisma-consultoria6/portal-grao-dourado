@@ -1,0 +1,153 @@
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./portal.js";
+@source "./entrada.js";
+@theme {
+  --font-sans: "Archivo Variable", "Archivo", "Segoe UI", system-ui, sans-serif;
+  --color-navy-950: #081830;
+  --color-navy-900: #0E2748;
+  --color-navy-800: #173A68;
+  --color-navy-700: #2B5C9E;
+  --color-navy-200: #B4C4DA;
+  --color-navy-100: #E1E9F3;
+  --color-gold-600: #94620B;
+  --color-gold-500: #C4861A;
+  --color-gold-400: #E5AE4A;
+  --color-gold-100: #FBF0D8;
+  --color-ice: #F1F4F8;
+  --color-line: #D6DEE8;
+  --color-ink: #0F1E33;
+  --color-mute: #52627A;
+  --color-ok: #1B7A4B;
+  --color-ok-bg: #E0F3E8;
+  --color-warn: #7A5200;
+  --color-warn-bg: #FFEFC2;
+  --color-bad: #B3261E;
+  --color-bad-bg: #FCE4E1;
+}
+@layer base {
+  body { @apply bg-ice text-ink font-sans antialiased; }
+  h1, h2, h3 { font-stretch: 112%; }
+  button, select, input[type=range], summary { cursor: pointer; }
+  details[open] > summary .seta { transform: rotate(180deg); }
+  :focus-visible { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+}
+@layer components {
+  .painel { @apply bg-white border border-line rounded-lg; }
+  .campo { @apply w-full h-11 rounded-md border border-[#8A99AE] bg-white px-3 text-[15px] text-ink; }
+  .rotulo { @apply block text-sm font-semibold text-ink mb-1.5; }
+  .botao, .botao-azul, .botao-claro { @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-md font-semibold text-[15px] transition-colors; }
+  .botao-azul { @apply bg-navy-900 text-white hover:bg-navy-800; }
+  .botao-claro { @apply bg-white text-navy-900 border border-[#8A99AE] hover:bg-navy-100; }
+  .selo { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold whitespace-nowrap; }
+  .titulo { @apply text-2xl sm:text-[28px] font-bold tracking-tight text-navy-900; }
+  .subtitulo { @apply text-lg font-bold text-navy-900; }
+  .papel { @apply h-9 px-3 sm:px-4 rounded text-[15px] font-medium text-navy-200 hover:text-white; }
+  .papel[aria-pressed=true] { @apply bg-gold-400 text-navy-950 font-semibold; }
+  .aba { @apply relative h-12 px-3 sm:px-4 text-[15px] font-medium text-navy-200 hover:text-white whitespace-nowrap flex items-center gap-2; }
+  .aba[aria-selected=true] { @apply text-white font-semibold; }
+  .aba[aria-selected=true]::after { content: ""; @apply absolute left-2 right-2 bottom-0 h-[3px] bg-gold-400; }
+  .kpi { @apply h-11 px-3.5 rounded-md text-sm font-medium text-ink hover:bg-navy-100; }
+  .kpi-caixa { @apply border border-line bg-white; }
+  .kpi[aria-pressed=true] { @apply bg-navy-900 text-white font-semibold hover:bg-navy-900; }
+}
+.ic { width: 18px; height: 18px; flex: none; }
+.ic-s { width: 15px; height: 15px; flex: none; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Slider: faixa preenchida até a nota e marca da última vistoria */
+.slider { position: relative; height: 26px; }
+.slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; margin: 0; position: relative; z-index: 1; display: block; }
+.slider input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--cor) var(--p), #DCE4EE var(--p)); }
+.slider input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--cor) var(--p), #DCE4EE var(--p)); }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%; background: #fff; border: 5px solid var(--color-navy-900); }
+.slider input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 5px solid var(--color-navy-900); }
+.slider .marca { position: absolute; top: 0; width: 2px; height: 26px; background: var(--color-gold-500); left: calc(var(--ant) * (100% - 22px) + 10px); }
+
+/* Tabelas de lista */
+.lista { border-collapse: collapse; font-size: 15px; }
+.lista th { text-align: left; font-weight: 500; font-size: 14px; color: var(--color-mute); padding: 0 14px 8px; vertical-align: bottom; white-space: nowrap; }
+.lista td { border-top: 1px solid var(--color-line); padding: 10px 14px; }
+.lista .dir { text-align: right; font-variant-numeric: tabular-nums; }
+.lista tr.nova td { animation: linhaNova 6s ease-out; }
+
+@media (max-width: 639px) {
+  .lista { font-size: 14px; }
+  .lista th, .lista td { padding-left: 6px; padding-right: 6px; }
+  .lista th { white-space: normal; font-size: 13px; }
+  /* No celular ficam as colunas essenciais; o resto está no resumo da loja */
+  #a-lista :is(th, td):is(:nth-child(3), :nth-child(5), :nth-child(6)), #rk-lista :is(th, td):is(:nth-child(3), :nth-child(5), :nth-child(6), :nth-child(7)),
+  #fm-lista :is(th, td):is(:nth-child(2), :nth-child(6), :nth-child(7)), #fm-lista td:nth-child(4) span span + span, #rk-lista td:nth-child(7) span span + span,
+  #l-historico :is(th, td):nth-child(4), #b-lista :is(th, td):is(:nth-child(2), :nth-child(4)) { display: none; }
+  #rk-lista[data-col=fat] :is(th, td):nth-child(5), #rk-lista:is([data-col=mom], [data-col=nota]) :is(th, td):nth-child(6), #rk-lista[data-col=part] :is(th, td):nth-child(7) { display: table-cell; }
+  #b-lista td:first-child { word-break: break-word; }
+  #l-cartao .lista { font-size: 13px; }
+  #l-cartao .lista :is(th, td) { padding-left: 4px; padding-right: 4px; }
+  #l-cartao .lista .dir { white-space: nowrap; }
+  #l-cartao .lista th.dir, #l-cartao .lista td:last-child { white-space: normal; }
+  #c-tabela :is(th, td):is(:nth-child(3), :nth-child(6), :nth-child(8)) { display: none; }
+}
+
+/* Mapa */
+.mapa.leaflet-container { background: #CFE0F1; font-family: inherit; z-index: 0; }
+.pino { position: absolute; transform: translate(-50%, -100%); width: 22px; height: 29px; filter: drop-shadow(0 1px 1.5px rgb(15 30 51 / .45)); transition: transform .12s; transform-origin: 50% 100%; }
+.pino svg { display: block; width: 100%; height: 100%; }
+.pino b { display: none; position: absolute; inset: 22% 0 auto; text-align: center; font: 700 12px/1 var(--font-sans); letter-spacing: -.02em; }
+.perto .pino { width: 38px; height: 50px; }
+.perto .pino b { display: block; }
+.leaflet-marker-icon:hover { z-index: 5000 !important; }
+.leaflet-marker-icon:hover .pino, .leaflet-marker-icon:focus-visible .pino { transform: translate(-50%, -100%) scale(1.15); }
+.pino.sel path { stroke: #0E2748; stroke-width: 3; }
+.leaflet-marker-icon:focus-visible { outline: none; }
+.leaflet-marker-icon:focus-visible .pino { outline: 3px solid var(--color-gold-500); outline-offset: 2px; border-radius: 6px; }
+.nome-mapa { color: #5E7088; font: 600 13px/18px var(--font-sans); text-align: center; white-space: nowrap; }
+.leaflet-tooltip.resumo { font: 400 14px/1.4 var(--font-sans); color: var(--color-ink); border: 0; border-radius: 8px; padding: 12px 14px; width: 270px; white-space: normal; box-shadow: 0 6px 24px rgb(8 24 48 / .28); }
+.leaflet-tooltip.resumo::before { display: none; }
+.resumo dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin-top: 8px; }
+.resumo dt { color: var(--color-mute); }
+.resumo dd { text-align: right; font-weight: 600; }
+.leaflet-container .leaflet-control-attribution { font-size: 11px; color: var(--color-mute); }
+
+/* Visita de campo */
+#campo { width: min(100vw, 460px); max-width: none; height: min(100dvh, 860px); max-height: none; padding: 0; border-radius: 12px; overflow: hidden; }
+#campo-corpo, #campo label { position: relative; }
+#campo-corpo { min-height: 0; }
+#campo > form { display: flex; flex-direction: column; height: 100%; }
+@media (max-width: 639px) { #campo { width: 100vw; height: 100dvh; border-radius: 0; margin: 0; } }
+.sit { border: 1px solid #8A99AE; border-radius: 6px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 14px; cursor: pointer; }
+input:focus-visible + .sit { outline: 3px solid var(--color-gold-500); outline-offset: 2px; }
+input:checked + .sit.ok { background: #1B7A4B; border-color: #1B7A4B; color: #fff; }
+input:checked + .sit.at { background: #F2C14E; border-color: #B98200; color: #2B1C00; }
+input:checked + .sit.pr { background: #C2362B; border-color: #C2362B; color: #fff; }
+.no-escuro .text-mute { color: var(--color-navy-200); }
+.no-escuro .text-navy-700 { color: var(--color-gold-400); }
+.no-escuro .text-bad { color: #FFB4AB; }
+@keyframes cartaoDentro { 0%, 50% { box-shadow: inset 0 0 0 4px #E5AE4A; } 100% { box-shadow: inset 0 0 0 4px transparent; } }
+#m-resumo.cartao-novo { animation-name: cartaoDentro; }
+@media (min-width: 1280px) { #r-numeros p.font-bold { font-size: 27px; } }
+mark { background: #FFE08A; color: inherit; border-radius: 2px; padding: 0 1px; }
+
+@media print {
+  .nao-imprime, dialog, header, footer, #toast { display: none !important; }
+  body { background: #fff !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .painel { break-inside: avoid; }
+  #sec-carteira { zoom: .72; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Histórico da loja */
+.historico { border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.historico th { background: #E8EDF3; color: var(--color-ink); font-weight: 600; text-align: left; vertical-align: bottom; line-height: 1.25; padding: 10px; font-size: 13px; }
+.historico td { border-top: 1px solid var(--color-line); padding: 12px 10px; vertical-align: top; background: #fff; }
+.historico th:first-child, .historico td:first-child { padding-left: 24px; }
+.historico td.baixa { background: #FFF6DC; }
+.historico td.ruim { background: #FDEBE9; }
+@keyframes linhaNova { 0%, 55% { background-color: #FFDF94; } 100% { background-color: #fff; } }
+.historico tr.nova td { animation: linhaNova 6s ease-out; }
+@keyframes cartaoNovo { 0%, 50% { box-shadow: 0 0 0 4px #E5AE4A; } 100% { box-shadow: 0 0 0 4px transparent; } }
+.cartao-novo { animation: cartaoNovo 4s ease-out; }
+dialog::backdrop { background: rgb(8 24 48 / .55); }
+dialog { margin: auto; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .cartao-novo { animation-timing-function: steps(1); } }

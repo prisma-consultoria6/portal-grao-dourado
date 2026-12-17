@@ -1,0 +1,3 @@
+# O bot confere o próprio segredo (cabeçalho x-bot-segredo), então não usa o JWT de usuário.
+[functions.bot-drive]
+verify_jwt = false
